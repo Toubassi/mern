@@ -25,10 +25,10 @@
       We just like random interactivity in the site, including a fun effect if
       you hover over <span id="hover-this"> <b>this.</b></span>
     </p>
-    <p onmouseover="mouseOverFunction(this)">
+    <p onclick="onClick(this)">
       Another task: This should be another feature. I want to click anywhere in
       this paragraph tag and I want to be able to change the background color to
-      whatever is in this input: <input type="text" />.
+      whatever is in this input: <input type="text" id="paragraphColor" />.
     </p>
     <script>
       document.getElementById("button").onclick = () =>
@@ -48,7 +48,9 @@
       const setBackgroundColorById = (id, color) =>
         (document.getElementById(id).style = "background-color: " + color);
 
-      const mouseOverFunction = (el) => (el.style = "background-color: black");
+      const onClick = (el) =>
+        (el.style.backgroundColor =
+          document.getElementById("paragraphColor").value);
     </script>
   </body>
 </html>
