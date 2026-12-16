@@ -1,0 +1,208 @@
+There are many front end web frameworks and libraries that developers use. Of all of them, you will typically hear about [React](https://react.dev/), [Angular](https://angular.dev/) and [Vue](https://vuejs.org/) (and jQuery, which you will still find in many older websites). As you can see from the developer survey data below, React is by far the most widely used, while Angular and Vue sit close together behind it. The front end framework landscape is now considered very stable.
+Stack Overflow Developer Survey: share of respondents who used each framework
+Framework	Used (2025)	Used (2026)
+React	        44.7%		41.5%
+Angular		18.2%		16.0%
+Vue		17.6%		17.2%
+Other surveys tell the same story. In the State of JavaScript 2025 survey, which asks developers which tools they have used at all, about 85% of respondents had used React and about 52% had used Vue.
+
+All of them are used to create front ends for your websites and apps. Let's get a little more specific, however, about the differences and similarities between the three of them:
+Developed by Facebook (now Meta), React is much more of a library than a framework. The distinction is that you can plug React into any other framework (if you wanted to) and you would not have much of a problem. Frameworks on the other hand, such as Angular, dictate the structure of your app.
+
+React is built on the idea of components - modularized parts of a website that are broken up in order to achieve a more organized code base. It is written in Javascript and JSX (Javascript that looks like HTML), so knowing HTML and Javascript will allow you to quickly pick up React.
+
+React does not come with a Router out of the box, so you will typically want to use a third-party router, such as React Router.
+Developed by Google, Angular is a full-fledged framework that comes with a very comprehensive CLI. Angular takes control of how you structure your web app by creating a folder structure out of the bag, and you can use the CLI to quickly scaffold new components.
+
+Although Angular also works using components like React, Angular uses Typescript to write most of the programming logic. You then will write in HTML to develop your actual web pages. Angular comes with a router out of the bag, as well as an easy way to start styling your HTML with built-in stylesheets within each component.
+
+Angular's learning curve is much steeper than React's, but it is quite powerful. It is especially common in large enterprise applications.
+Created by Evan You, Vue describes itself as a "progressive" framework: you can drop it into a single page with a script tag, the way you would with jQuery, or use it to build a complete application. It sits somewhere between React and Angular, giving you more structure than React without dictating as much as Angular does.
+
+Like the other two, Vue is built around components. A Vue component usually lives in a single .vue file that keeps its HTML template, Javascript logic, and styles together. Vue templates look like plain HTML with a few extra attributes, so developers who know HTML, CSS, and Javascript often find it the easiest of the three to start with.
+
+Vue has official companion libraries for routing (Vue Router) and state management (Pinia). They are maintained by the Vue team, but you add them to your project when you need them.
+Because React only handles the user interface, a number of frameworks have been built on top of it to fill in the rest. The best known is [Next.js](https://nextjs.org/), a React framework for building full-stack web applications. Next.js adds features such as file-based routing, server-side rendering, and the ability to write backend code in the same project. The React team now recommends starting new React projects with a framework like Next.js. Vue and Angular have similar options too, such as Nuxt for Vue.
+Learning React also opens the door to mobile development. [React Native](https://reactnative.dev/), also developed by Meta, lets you build native iOS and Android apps using the same ideas you learn in React: components, JSX, props, state, and hooks all follow the same rules. Because of this, React Native is easy to pick up once you know React.
+
+The main difference is what your components render. Instead of HTML elements such as <div> and <p>, you use built-in mobile components such as <View> and <Text>, and you style them with Javascript objects rather than CSS files. Once you get used to those differences, most of your React knowledge carries over directly.
+
+we will be spending the first few days getting reacquainted with the JavaScript programming language, familiarizing ourselves with the handy features of modern JavaScript (ES6 and later), and learning how Object Oriented Programming works in JavaScript. Next we want to jump right into the good stuff (React). We want to prioritize the (in our opinion) trickiest part of the curriculum and familiarize ourselves with the three most important concepts of React (Components, Props, and State). Once we have those mastered we need to be able to connect our Front-End with other apps, and we will begin making requests to APIs using the Axios library. After working exclusively on the Front-End for a week, we will need to turn our attention to the Back-End. Express will be the library we use here. We will then introduce a non-relational database in MongoDB and use Mongoose as our ODM (Object Document Mapper). It's the same idea as Django's ORM, but for MongoDB documents instead of SQL tables. At this point we are ready to go Full-MERN and will combine the React Apps we've been creating with our new-found Express and Mongoose knowledge. [Socket.IO](https://socket.io/) then will give us a nice, easy to work with library to make real-time asynchronous communication between our server and clients. We cover deployment and authentication (registration, login, and JSON Web Tokens) as well, and have plenty of time to prepare for the belt exam. The belt exam is undeniably a stressful day, but if you have used your time well you can and will be successful.
+
+Throughout the course, you'll also practise AI-assisted development. Early on, you'll use AI as a mentor while you write the code yourself; later, you'll supervise AI coding agents on small, clearly defined tasks. After the exam comes project week, where you'll build a team project and present it with a PowerPoint and a live demo.
+This information above is all subject to change, delays, or possible rearrangement. Please check with your instructor if you want a more exact timeline. Also please don't interpret a lower stress day as being "better" to miss. Every day is critical for your understanding of MERN and preparation for the Belt Exam.
+
+By the end of this lesson, you will be able to:
+- Use the Define, Gather Context, Plan, Change, Inspect, and Verify workflow.
+- Keep control of an AI-assisted development task.
+- Use AI as a mentor while learning a new programming concept.
+- Delegate a bounded implementation after you understand the underlying concepts.
+- Inspect and verify AI-generated changes instead of accepting them automatically.
+An AI assistant can explain code, suggest a plan, review your work, or make changes. However, the developer remains responsible for the goal, the decisions, and the final result.
+
+Throughout this course, use the following workflow:
+1. Define the desired behavior and boundaries.
+2. Gather Context that is relevant to the task.
+3. Plan the approach before editing.
+4. Change the code yourself or delegate a bounded task.
+5. Inspect the actual code and diff.
+6. Verify that the result works correctly.
+The amount of work delegated to AI can increase as your knowledge grows. The workflow does not disappear when the AI receives more autonomy. Your responsibility to inspect and verify becomes even more important.
+Imagine a small JavaScript to-do app. The next feature allows the user to display only completed items.
+- index.html contains the filter button.
+- src/app.js handles user interaction.
+- src/todos.js contains to-do operations.
+- tests/todos.test.js contains automated tests, like the ones you wrote in Django and Spring Boot.
+The core operation might eventually look similar to this:
+```javascript
+const completedTodos = todos.filter(todo => todo.completed);
+```
+Don't worry about this syntax yet. You'll learn arrow functions in the Fundamentals chapter and filter in the Functional Programming chapter.
+
+The important part of this lesson is not the single line of code. It is how you move from a requirement to a verified result.
+Describe what should happen and what is outside the task.
+Add a filter that displays completed to-do items. Do not add new storage behavior or redesign the page.
+Provide only the files, functions, requirements, and errors that affect the feature. For this task, the assistant may need the current to-do data structure, rendering function, button markup, and related tests.
+Decide how the feature will work before changing code. A simple plan might be:
+1. Add a completed filter control.
+2. Filter the current to-do array.
+3. Render the filtered result.
+4. Add a test for completed and incomplete items.
+Implement the plan. During early learning, you should usually write the core logic yourself. Later, you may ask an AI coding agent to make a clearly bounded change.
+Read every changed file. Check the diff, names, conditions, event handling, and tests. Look for unrelated edits, removed behavior, duplicate code, and assumptions that do not match the project.
+Check that the result works. For now, that means a manual check: open index.html in the browser, click the filter, and confirm that only completed items appear. Then open the browser's developer console and check that there are no errors.
+
+Just as you ran tests in Django and Spring Boot, JavaScript projects have commands for running tests and other checks. You'll set these up in the NPM chapter.
+
+Verification should confirm both the new feature and the existing behavior.
+Early concept assignments are designed to show your understanding. AI can explain the concept, ask guiding questions, suggest a plan, provide a hint, or review your implementation. You should still write the core solution.
+I am adding a completed-items filter to a JavaScript to-do app. Ask me questions that help me decide where the filtering should happen. Explain how Array.prototype.filter() can help, but do not write the final function for me. After I implement it, review my code and point out possible edge cases.
+This approach protects the learning goal. You practise the concept while still receiving useful support.
+After completing full-stack CRUD work, you will begin delegating some implementation tasks to an AI coding agent. Delegation is appropriate when you understand the underlying concept and can evaluate whether the result is correct.
+Add a completed-items filter to the to-do app. Update index.html, src/app.js, src/todos.js, and tests/todos.test.js only. Use the existing completed property. Do not change storage behavior, dependencies, or page styling. Add tests showing that completed items are included and incomplete items are excluded. Run the existing test and lint commands, then report the changed files and verification results.
+This task has a clear goal, relevant files, boundaries, and verification expectations. The agent may implement it, but the student must still inspect the diff, question unexpected changes, run the checks, and test the feature in the browser.
+Mentoring compared with bounded delegation
+Mentoring	Bounded Delegation
+The AI supports your thinking.	The AI implements a defined task.
+You write the core concept.	You may delegate the code change.
+Useful for early concept learning.	Useful after you can evaluate the concept.
+Requests focus on explanations, questions, hints, and feedback.	Requests specify behavior, files, constraints, and checks.
+You inspect and verify your implementation.	You inspect and verify the agent's implementation.
+More advanced agent autonomy, tool use, and multi-step delegation will be developed in the following Agentic AI course. For now, focus on controlling one clear development task from definition through verification.
+
+By the end of this lesson, you will be able to:
+- Choose an appropriate AI workflow for planning, explanation, implementation, or review.
+- Distinguish built-in agents, slash commands, prompt files, and custom instructions.
+- Discover what your coding assistant currently supports before relying on a command.
+- Explain why a slash command does not automatically create an AI capability.
+This lesson uses GitHub Copilot in Visual Studio Code as a concrete example. Other coding assistants may support similar workflows, but their names, menus, commands, configuration files, and syntax can be different.
+
+Even GitHub Copilot terminology can change between versions. Some versions use words such as agents, while older material may use modes. Focus on the workflow and verify what your installed version supports.
+GitHub Copilot can support several stages of development:
+GitHub Copilot workflows by development stage
+Goal	GitHub Copilot Example	What You Should Expect
+Plan	Select the Plan agent when it is available, or ask Copilot to create a plan without editing code.	A proposed approach, tasks, affected files, questions, and risks.
+Explain	Use the Ask agent, ask a normal chat question, or use a command such as /explain if it appears in your slash menu.	An explanation of selected code, an error, a framework concept, or part of the project.
+Implement	Use the Agent workflow and give it a clear, limited task.	Repository inspection, proposed edits, file changes, and possibly commands or tests, depending on permissions.
+Review	Use Copilot's code review action in the editor or Source Control, or ask chat to review specific changes.	Comments about correctness, readability, security, edge cases, and maintainability.
+Names such as /plan and /code-review may appear in examples, custom setups, or other assistants. Do not assume that they are built-in GitHub Copilot commands. For example, planning may be provided through the Plan agent rather than a universal /plan command.
+1. Open Copilot Chat and check the agent or mode picker. Read the description before selecting an option.
+2. Type / in the chat input. VS Code will show the slash commands and reusable prompt files that are available in your current context.
+3. Open the Command Palette and search for GitHub Copilot to discover actions such as chat, review, configuration, and customization.
+4. Inspect project files such as .github/copilot-instructions.md, files under .github/instructions/, AGENTS.md, and prompt files.
+5. Before allowing changes, read the plan, inspect requested permissions, review proposed commands, and check the final diff.
+The interface tells you what is currently registered, while the underlying files tell you what custom behavior contains. Always inspect both.
+Built-in agents or modes
+Behaviors supplied by the tool, such as asking questions, planning work, or making project changes.
+Built-in slash commands
+Short chat actions supplied by Copilot. Their availability can depend on the IDE, version, extensions, and current context.
+Prompt files
+Reusable prompts stored as .prompt.md files, commonly under .github/prompts/. In VS Code, a prompt file can appear in the slash menu and be invoked using its name.
+Custom instructions
+Persistent guidance about project conventions, architecture, testing, security, or coding style. Instructions influence responses but are not usually called like commands.
+These mechanisms can overlap. A prompt file may provide a slash-style entry point, and instructions may guide every request.
+
+A slash is only an invocation convention. Writing /something does not create planning, review, testing, repository access, or any other capability. A real built-in command, registered prompt file, extension, agent, skill, or tool must exist behind the name.
+You'll meet two more features later. Custom agents are agent profiles with their own instructions and tools, stored as .agent.md files, and they appear in the agent picker. Agent Skills are folders with a SKILL.md file that package instructions for a recurring task; the agent can load one when your request matches it.
+
+You'll use skills in the Express chapter, in Maintaining AI Instructions as Your Project Grows. You don't need either one yet.
+Create a prompt file named .github/prompts/your-name.prompt.md. Give it one small purpose, such as explaining selected code for a junior full stack developer. Then open Copilot Chat, type /, find /your-name, inspect its description, and run it on a small code sample.
+
+Optional: If you want to try a skill now, create a skill folder such as .github/skills/explain-code/ with a SKILL.md file. In VS Code, skills also appear in the / menu, and Copilot can load one when your request matches its description. Prompt files and skills are still separate mechanisms, even when they look similar there.
+Coding assistants can be used inside an IDE, through a terminal or CLI, in a browser, during pull request review, or through other interfaces. Another assistant may use different command names, menus, configuration folders, or automatic skill discovery.
+
+Learn to ask four questions: What workflow do I need? What feature provides it? What will it be allowed to do? How will I inspect and verify the result?
+
+By the end of this lesson, you will be able to:
+- Distinguish context capacity, subscription usage limits, and API spending.
+- Give an AI coding assistant focused and relevant context.
+- Recognize when a coding conversation has become unfocused or stale.
+- Prepare a concise handoff for continuing work in a fresh session.
+AI tools use several types of limits. These limits are related, but they do not mean the same thing.
+Types of limits in AI tools
+Concept	What It Means	Important Point
+Context capacity	The amount of information the model can consider while responding.	This may include instructions, conversation history, selected code, attached files, and the requested output.
+Subscription usage limits	Product-level allowances or controls applied by the assistant provider.	They may vary by plan, model, feature, provider, or current demand.
+API spending	Usage-based billing that applies when developers call a model through an API.	This is separate from using an AI assistant through an IDE subscription or product plan.
+Starting a new conversation gives you a fresh context, but you should not assume that it resets a subscription allowance. It also does not create a new API budget. Always check the current documentation for the product you are using because limits and billing rules can change.
+
+You do not need a paid API for this lesson. The API distinction is included so you can recognize different billing models in future projects.
+An AI assistant needs context to help with your code. Useful context might include a goal, an error message, the relevant function, and the expected behavior.
+
+A long conversation can contain old requirements, unrelated questions, corrected instructions, and code that is no longer current. Different assistants may select, shorten, retrieve, or manage this information differently. You should not assume that every earlier detail is still being considered in the same way.
+
+Good context management is not about providing as much text as possible. It is about providing the smallest useful set of accurate details.
+Imagine that you are building a small JavaScript to-do app with these files:
+- index.html for the page structure
+- src/todo.js for to-do operations
+- src/storage.js for local storage
+- tests/todo.test.js for tests
+- package.json for project scripts
+Read everything we discussed, check the whole project, improve the code, fix the app, add any missing features, and make sure everything works.
+This request mixes several goals and does not explain the current problem, the expected behavior, or which files matter.
+Add a toggleTodo(id) function in src/todo.js. It should switch the matching item's completed value and leave other items unchanged. Update tests/todo.test.js with one test for this behavior. Do not change the user interface or storage code.
+This request gives the assistant one goal, the expected behavior, the relevant files, and a clear boundary. There is no need to include the full project history.
+Consider opening a fresh session when the conversation contains many unrelated tasks, old code, or requirements that have changed. A fresh session is most useful when you begin it with a short handoff.
+
+A good handoff records five things:
+1. The current goal
+2. The work already completed
+3. The remaining issue
+4. The relevant files
+5. The commands used to verify the work
+```bash
+Goal:
+Add completion toggling to the JavaScript to-do app.
+
+Completed work:
+Created toggleTodo(id) in src/todo.js.
+Added a test for toggling an incomplete item.
+
+Remaining issue:
+The second toggle should return the item to incomplete,
+but the test currently fails.
+
+Relevant files:
+- src/todo.js
+- tests/todo.test.js
+- package.json
+
+Verification commands:
+npm test
+npm run lint
+```
+package.json is the project's settings file, similar to pom.xml in Spring Boot. You'll meet it and these npm commands in the NPM chapter.
+
+In the new session, provide this handoff and the current versions of the relevant files. If a verification command is not defined in package.json, replace it with a command that the project actually supports.
+Before sending another large prompt, ask yourself:
+- What is the single task I want completed?
+- Which files or code sections are directly related?
+- What behavior do I expect?
+- What restrictions should the assistant follow?
+- How will I verify the result?
+Tools such as GitHub Copilot may show different models, product allowances, or usage controls depending on the plan and feature. Other assistants may use different terms. Check the provider's current documentation instead of memorizing a fixed quota or price.
+Choose one of the following activities:
+1. Rewrite this request so it has one clear goal: Fix my to-do app, improve all the files, add useful features, and explain JavaScript.
+2. Create a handoff for the to-do app. Include the goal, completed work, remaining issue, relevant files, and verification commands.
+Keep your response concise. Include only information that would help another AI session continue the task correctly.
+As you progress, you’ll see snippets of code that will help you complete the assignments. However, you won’t get everything you need, and that’s intentional. A successful web developer must be able to solve problems with incomplete information. For early assignments, we’ll give you some hints as to what you might be missing. For the later challenges, you’ll have to figure these unknowns out for yourself. Embrace this – it’s integral to the art of programming.
