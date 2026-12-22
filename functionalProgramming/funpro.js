@@ -23,4 +23,4 @@ console.log(emptyCart);
 console.log(shoppingCart);
 
 // i would use map() when i want to access and list items in an object
-// i would use filter() when i want to find items that matches my input
+// i would use filter() when i want to find objects that matches my input
