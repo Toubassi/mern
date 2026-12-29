@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const Form = (props) => {
+const Form = () => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -34,30 +34,55 @@ const Form = (props) => {
           value={firstName}
           onChange={(e) => setFirstName(e.target.value)}
         />
+
+        {firstName.length < 2 ? (
+          <p style={{ color: "red" }}>
+            First Name must be at least 2 characters.
+          </p>
+        ) : null}
+
         <label htmlFor="lastName">Last Name:</label>
         <input
           type="text"
           value={lastName}
           onChange={(e) => setLastName(e.target.value)}
         />
+
+        {lastName.length < 2 ? (
+          <p style={{ color: "red" }}>
+            Last Name must be at least 2 characters.
+          </p>
+        ) : null}
+
         <label htmlFor="email">Email:</label>
         <input
           type="text"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
+        {email.length < 2 ? (
+          <p style={{ color: "red" }}>Email must be at least 2 characters.</p>
+        ) : null}
         <label htmlFor="password">Password:</label>
         <input
           type="text"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
+        {password.length < 8 ? (
+          <p style={{ color: "red" }}>
+            Password must be at least 8 characters.
+          </p>
+        ) : null}
         <label htmlFor="confirm">Confirm Password:</label>
         <input
           type="text"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
         />
+        {confirm !== password ? (
+          <p style={{ color: "red" }}>Passwords do not match.</p>
+        ) : null}
         <input type="submit" value="Submit" />
       </form>
 
