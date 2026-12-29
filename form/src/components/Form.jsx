@@ -35,7 +35,7 @@ const Form = () => {
           onChange={(e) => setFirstName(e.target.value)}
         />
 
-        {firstName.length < 2 ? (
+        {firstName.length > 0 && firstName.length < 2 ? (
           <p style={{ color: "red" }}>
             First Name must be at least 2 characters.
           </p>
@@ -48,7 +48,7 @@ const Form = () => {
           onChange={(e) => setLastName(e.target.value)}
         />
 
-        {lastName.length < 2 ? (
+        {lastName.length > 0 && lastName.length < 2 ? (
           <p style={{ color: "red" }}>
             Last Name must be at least 2 characters.
           </p>
@@ -60,7 +60,7 @@ const Form = () => {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        {email.length < 2 ? (
+        {email.length > 0 && email.length < 2 ? (
           <p style={{ color: "red" }}>Email must be at least 2 characters.</p>
         ) : null}
         <label htmlFor="password">Password:</label>
@@ -69,7 +69,7 @@ const Form = () => {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        {password.length < 8 ? (
+        {password.length > 0 && password.length < 8 ? (
           <p style={{ color: "red" }}>
             Password must be at least 8 characters.
           </p>
@@ -80,7 +80,7 @@ const Form = () => {
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
         />
-        {confirm !== password ? (
+        {confirm.length > 0 && confirm !== password ? (
           <p style={{ color: "red" }}>Passwords do not match.</p>
         ) : null}
         <input type="submit" value="Submit" />
